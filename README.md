@@ -1,29 +1,85 @@
-# Kind Creator
+# Tune Up Saloon
 
-Build this app using the HTML files referenced below. You can hotlink the images referenced in the HTML. The attached images are screenshots of the desired screens. Here are public links to the html of the screens which you should read and use to build the app:
+Single-page marketing + digital queue site for TUNE UP SALOON (barbershop), built with
+[TanStack Start](https://tanstack.com/start) (React 19, Vite, Tailwind CSS v4).
 
-1. https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzAwMDY1ODExNDQ5MGMyNmMwMDMwMzRmODkwMTcyZTI2EgsSBxC_zYOMlgsYAZIBJAoKcHJvamVjdF9pZBIWQhQxMzY1ODIxODQ3NTc0MDczMzg2MA&filename=&opi=89354086
+**Features**
 
-This project was built with [Lovable](https://lovable.dev).
+- Landing page: hero, about, pricing/services, gallery, CTA
+- Style catalog and full-gallery lightbox modals
+- Digital queue booking — visitors book a slot, get a ticket ID, and see live queue position
+- `/admin` dashboard (password protected): manage bookings and gallery images
+- Data stored in MongoDB Atlas, so bookings work for every visitor after deploy
 
-**Live app**: https://huggable-code-showcase.lovable.app
+## Requirements
 
-## Build with Lovable
+- Node.js 22+ (24 recommended)
+- npm (this repo uses `package-lock.json`; do not add `bun.lock`/`yarn.lock`)
 
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/ddc65888-e848-42f1-8dbc-837bfdde757b).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+## Setup
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
+cp .env.example .env   # then fill in the values
 npm run dev
+```
 
+## Environment variables
+
+`.env` is gitignored. On Vercel the same keys are set as project environment variables
+(they must **not** be prefixed with `VITE_` — that prefix exposes them to the browser).
+
+| Key              | Purpose                                               |
+| ---------------- | ----------------------------------------------------- |
+| `ADMIN_PASSWORD` | Password for the `/admin` dashboard login             |
+| `SESSION_SECRET` | 32+ random chars; signs the admin session cookie      |
+| `MONGODB_URI`    | MongoDB Atlas connection string (`mongodb+srv://...`) |
+| `MONGODB_DB`     | Database name (defaults to `tuneup_saloon`)           |
+
+Generate a strong secret with:
+
+```sh
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+## Scripts
+
+```sh
+npm run dev         # dev server
+npm run build       # production build (Nitro; targets Vercel when run there)
+npm run preview     # preview the production build
+npm run lint        # eslint
+npm run typecheck   # tsc --noEmit
+npm run format      # prettier
+```
+
+## Database
+
+Collections created automatically on first use:
+
+- `bookings` — `{ code, name, phone, arrivalTime, bookedAt, status }`
+- `gallery` — `{ url, alt, addedAt }`
+
+Indexes: unique `code` on `bookings`, index on `bookings.status`. If the gallery
+collection is empty the site falls back to the built-in default images, so no seed
+step is required.
+
+## Deploy (Vercel)
+
+1. Push this repo to GitHub and import it at vercel.com/new — Vercel detects TanStack
+   Start + Nitro automatically (`vercel.json` pins the framework as a fallback).
+2. Add the four environment variables above for Production and Development.
+3. Deploy. Every push to `main` creates a production deployment.
+
+## Project layout
+
+```
+src/
+  routes/           # file-based routes (index.tsx, admin.tsx, __root.tsx)
+  components/site/  # page sections and modals
+  components/ui/    # shadcn/ui primitives
+  lib/              # client utilities, query hooks
+  lib/server/        # server-only code: env, db, auth (never imported by the client)
+  fns/               # createServerFn definitions (safe for the client to import)
+  styles.css        # design tokens (Tailwind v4 @theme) + typography utilities
 ```
