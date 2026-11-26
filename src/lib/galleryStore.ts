@@ -25,7 +25,7 @@ const DEFAULT_GALLERY: GalleryImage[] = [
     url: "/comp/img3.webp",
     alt: "Distinguished older man with a silver side-part pompadour",
     addedAt: 3,
-  }
+  },
 ];
 
 export function getGalleryImages(): GalleryImage[] {
@@ -58,5 +58,5 @@ export function addGalleryImage(url: string, alt: string): GalleryImage {
 
 export function removeGalleryImage(id: string) {
   const images = getGalleryImages();
-  saveGalleryImages(images.filter(img => img.id !== id));
+  saveGalleryImages(images.filter((img) => img.id !== id));
 }

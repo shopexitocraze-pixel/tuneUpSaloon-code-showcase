@@ -1,6 +1,11 @@
 import { useState, useEffect } from "react";
 import { Icon } from "./Icon";
-import { createBooking, getActiveBookingForDevice, getQueuePosition, Booking } from "@/lib/bookingStore";
+import {
+  createBooking,
+  getActiveBookingForDevice,
+  getQueuePosition,
+  Booking,
+} from "@/lib/bookingStore";
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -12,7 +17,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [arrivalTime, setArrivalTime] = useState("");
-  
+
   const [expireTimeLeft, setExpireTimeLeft] = useState<string>("");
   const [seatFreeTimeLeft, setSeatFreeTimeLeft] = useState<string>("");
   const [queuePos, setQueuePos] = useState<number>(0);
@@ -46,10 +51,10 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
 
       const qPos = getQueuePosition(activeBooking.id);
       setQueuePos(qPos);
-      
+
       // Seat will be free in roughly 30 mins per person in queue (mock logic)
       // Since booking might have been made a while ago, let's just do a static countdown from booking time
-      const estimatedWaitTime = (qPos + 1) * 30 * 60 * 1000; 
+      const estimatedWaitTime = (qPos + 1) * 30 * 60 * 1000;
       const seatFreeAt = activeBooking.bookedAt + estimatedWaitTime;
       const diffSeat = seatFreeAt - now;
 
@@ -59,7 +64,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
         const mh = Math.floor(diffSeat / (1000 * 60 * 60));
         const mm = Math.floor((diffSeat % (1000 * 60 * 60)) / (1000 * 60));
         const ms = Math.floor((diffSeat % (1000 * 60)) / 1000);
-        setSeatFreeTimeLeft(`${mh > 0 ? mh + 'h ' : ''}${mm}m ${ms}s`);
+        setSeatFreeTimeLeft(`${mh > 0 ? mh + "h " : ""}${mm}m ${ms}s`);
       }
     }, 1000);
 
@@ -89,12 +94,16 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
           <div className="text-center">
             <Icon name="check_circle" className="text-[48px] text-primary mb-4" />
             <h2 className="headline-sm text-on-surface mb-2">Booking Confirmed</h2>
-            <p className="body-md text-on-surface-variant mb-6">Show this ticket when you arrive.</p>
-            
+            <p className="body-md text-on-surface-variant mb-6">
+              Show this ticket when you arrive.
+            </p>
+
             <div className="bg-surface-low border border-primary/20 p-6 mb-6">
-              <p className="label-sm uppercase tracking-widest text-on-surface-variant mb-1">Ticket ID</p>
+              <p className="label-sm uppercase tracking-widest text-on-surface-variant mb-1">
+                Ticket ID
+              </p>
               <p className="display-sm text-primary mb-6">{activeBooking.id}</p>
-              
+
               <div className="grid grid-cols-2 gap-4 text-left">
                 <div>
                   <p className="label-sm text-on-surface-variant">Queue Ahead</p>
@@ -110,21 +119,27 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
             <div className="space-y-4">
               <div className="flex justify-between items-center border-b border-outline-variant/10 pb-4">
                 <span className="body-sm text-on-surface-variant">Seat Free In (Est.)</span>
-                <span className="title-md text-primary">{seatFreeTimeLeft || "Calculating..."}</span>
+                <span className="title-md text-primary">
+                  {seatFreeTimeLeft || "Calculating..."}
+                </span>
               </div>
               <div className="flex justify-between items-center">
                 <span className="body-sm text-on-surface-variant">Booking Expires In</span>
-                <span className="title-md text-on-surface">{expireTimeLeft || "Calculating..."}</span>
+                <span className="title-md text-on-surface">
+                  {expireTimeLeft || "Calculating..."}
+                </span>
               </div>
             </div>
-            
+
             <p className="body-sm text-on-surface-variant mt-6 italic">
               Note: You can only have one active booking per device.
             </p>
           </div>
         ) : (
           <div>
-            <h2 className="headline-sm text-on-surface mb-2 uppercase text-primary">Book Appointment</h2>
+            <h2 className="headline-sm text-on-surface mb-2 uppercase text-primary">
+              Book Appointment
+            </h2>
             <p className="body-sm text-on-surface-variant mb-6">
               No upfront payment required. Join the queue digitally.
             </p>
@@ -164,7 +179,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   className="w-full bg-surface-low border border-outline-variant/30 px-4 py-3 text-on-surface focus:border-primary focus:outline-none"
                 />
               </div>
-              
+
               <button
                 type="submit"
                 className="w-full rounded-full bg-primary text-primary-foreground py-4 mt-4 uppercase tracking-widest label-md hover:brightness-110 transition-all primary-glow"

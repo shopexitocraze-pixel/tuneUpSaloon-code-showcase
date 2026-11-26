@@ -51,21 +51,21 @@
 
 :root {
   --radius: 0.25rem;
-  --background: #F7F3EC; /* Warm Ivory */
-  --foreground: #2E2A26; /* Soft Charcoal */
-  --surface: #F7F3EC;
-  --surface-lowest: #FFFFFF;
-  --surface-low: #F0E9DC;
-  --surface-container: #EADFCD;
-  --surface-high: #D9A566; /* Muted Gold highlight */
-  --on-surface: #2E2A26;
-  --on-surface-variant: #8A7B67; /* Warm Taupe */
-  --primary: #C1673B; /* Terracotta / Rust CTA */
-  --primary-dim: #D9A566; /* Muted Gold Highlight */
-  --primary-foreground: #FFFFFF;
-  --accent: #C1673B; /* Terracotta Accent */
-  --accent-foreground: #FFFFFF;
-  --outline-variant: #8A7B67; /* Warm Taupe */
+  --background: #f7f3ec; /* Warm Ivory */
+  --foreground: #2e2a26; /* Soft Charcoal */
+  --surface: #f7f3ec;
+  --surface-lowest: #ffffff;
+  --surface-low: #f0e9dc;
+  --surface-container: #eadfcd;
+  --surface-high: #d9a566; /* Muted Gold highlight */
+  --on-surface: #2e2a26;
+  --on-surface-variant: #8a7b67; /* Warm Taupe */
+  --primary: #c1673b; /* Terracotta / Rust CTA */
+  --primary-dim: #d9a566; /* Muted Gold Highlight */
+  --primary-foreground: #ffffff;
+  --accent: #c1673b; /* Terracotta Accent */
+  --accent-foreground: #ffffff;
+  --outline-variant: #8a7b67; /* Warm Taupe */
 }
 
 @utility primary-glow {
@@ -74,12 +74,7 @@
 
 @utility primary-filigree {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    var(--color-primary) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg, transparent 0%, var(--color-primary) 50%, transparent 100%);
 }
 
 @utility dotted-leader {

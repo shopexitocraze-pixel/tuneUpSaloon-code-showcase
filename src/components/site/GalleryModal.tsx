@@ -34,13 +34,16 @@ export function GalleryModal({ isOpen, onClose }: { isOpen: boolean; onClose: ()
             <Icon name="close" className="text-[24px]" />
           </button>
         </div>
-        
+
         <div className="overflow-y-auto p-6">
           <div className="columns-2 gap-4 md:columns-3 lg:columns-4">
             {images.map((img) => (
-              <div key={img.id} className="group relative mb-4 overflow-hidden rounded-sm border border-outline-variant/20">
-                <img 
-                  src={img.url} 
+              <div
+                key={img.id}
+                className="group relative mb-4 overflow-hidden rounded-sm border border-outline-variant/20"
+              >
+                <img
+                  src={img.url}
                   alt={img.alt}
                   className="w-full object-cover grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
                   loading="lazy"

@@ -139,8 +139,8 @@ function Index() {
                 </h2>
                 <div className="mb-8 h-px w-20 bg-primary" />
                 <p className="body-lg mb-6 leading-relaxed text-on-surface">
-                  TUNE UP SALOON isn't just a barbershop; it's a sanctuary for the ritual of grooming.
-                  Founded on the principles of traditional barbering, we blend
+                  TUNE UP SALOON isn't just a barbershop; it's a sanctuary for the ritual of
+                  grooming. Founded on the principles of traditional barbering, we blend
                   centuries-old techniques with modern precision.
                 </p>
                 <p className="body-md mb-10 leading-relaxed text-on-surface-variant">
@@ -160,10 +160,7 @@ function Index() {
         </section>
 
         {/* Services */}
-        <section
-          id="services"
-          className="relative bg-background py-section-mobile md:py-section"
-        >
+        <section id="services" className="relative bg-background py-section-mobile md:py-section">
           <div className="mx-auto max-w-[1200px] px-margin">
             <div className="mb-16 text-center">
               <span className="label-md uppercase tracking-[0.4em] text-primary">
@@ -171,7 +168,7 @@ function Index() {
               </span>
               <h2 className="display-lg mt-4 text-on-surface">PRICING & SERVICES</h2>
               <div className="primary-filigree mx-auto mt-6 max-w-sm" />
-              <button 
+              <button
                 onClick={() => setIsCatalogModalOpen(true)}
                 className="mt-6 label-md inline-flex items-center gap-2 uppercase tracking-widest text-primary transition-all hover:text-primary/80"
               >
@@ -179,59 +176,80 @@ function Index() {
                 View Style Catalog
               </button>
             </div>
-            
+
             <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 lg:gap-20">
               <div>
-                <h3 className="headline-sm mb-8 uppercase text-primary border-b border-primary/20 pb-4">Core Services</h3>
+                <h3 className="headline-sm mb-8 uppercase text-primary border-b border-primary/20 pb-4">
+                  Core Services
+                </h3>
                 <ul className="space-y-6">
                   {SERVICES.map((s) => (
                     <li key={s.name} className="flex items-center justify-between group">
-                      <span className="body-lg text-on-surface transition-colors group-hover:text-primary">{s.name}</span>
+                      <span className="body-lg text-on-surface transition-colors group-hover:text-primary">
+                        {s.name}
+                      </span>
                       <div className="dotted-leader flex-1 mx-4 opacity-30" />
                       <span className="title-lg text-primary">{s.price}</span>
                     </li>
                   ))}
                 </ul>
-                
+
                 <div className="mt-8 p-6 bg-surface-container/50 border border-outline-variant/10 rounded-sm">
                   <p className="label-md text-on-surface-variant mb-2">ADDITIONAL SERVICES</p>
-                  <p className="body-md text-on-surface">Zero Fade Haircut • Detan • Bridal Services • Head Massage</p>
+                  <p className="body-md text-on-surface">
+                    Zero Fade Haircut • Detan • Bridal Services • Head Massage
+                  </p>
                 </div>
               </div>
 
               <div className="space-y-12">
                 <div className="border border-primary/30 p-8 bg-surface-low relative overflow-hidden group hover:border-primary transition-colors">
-                  <div className="absolute top-0 right-0 bg-primary text-primary-foreground label-sm px-4 py-1 tracking-widest uppercase">Special</div>
+                  <div className="absolute top-0 right-0 bg-primary text-primary-foreground label-sm px-4 py-1 tracking-widest uppercase">
+                    Special
+                  </div>
                   <h3 className="headline-sm mb-4 uppercase text-on-surface">Combo Offer</h3>
                   <div className="flex items-end justify-between">
                     <div>
                       <p className="body-lg text-on-surface-variant mb-1">Haircut + Beard</p>
-                      <p className="body-sm text-on-surface-variant opacity-70">The classic gentleman's combo</p>
+                      <p className="body-sm text-on-surface-variant opacity-70">
+                        The classic gentleman's combo
+                      </p>
                     </div>
                     <span className="display-sm text-primary">₹200</span>
                   </div>
                 </div>
 
                 <div className="border border-outline-variant/30 p-8 bg-surface-container relative">
-                  <Icon name="workspace_premium" className="absolute top-8 right-8 text-[48px] text-primary/20" />
-                  <h3 className="headline-sm mb-2 uppercase text-primary">TUNE UP VIP Membership</h3>
+                  <Icon
+                    name="workspace_premium"
+                    className="absolute top-8 right-8 text-[48px] text-primary/20"
+                  />
+                  <h3 className="headline-sm mb-2 uppercase text-primary">
+                    TUNE UP VIP Membership
+                  </h3>
                   <div className="flex items-baseline gap-2 mb-6">
                     <span className="display-sm text-on-surface">₹999</span>
                     <span className="label-md text-on-surface-variant">/ 1 Year Validity</span>
                   </div>
-                  
+
                   <ul className="space-y-4 body-md text-on-surface-variant">
                     <li className="flex items-start gap-3">
                       <Icon name="check_circle" className="text-primary mt-1 text-[18px]" />
-                      <span><strong>15% OFF</strong> on all services</span>
+                      <span>
+                        <strong>15% OFF</strong> on all services
+                      </span>
                     </li>
                     <li className="flex items-start gap-3">
                       <Icon name="check_circle" className="text-primary mt-1 text-[18px]" />
-                      <span><strong>1 FREE Haircut</strong> every 2 months</span>
+                      <span>
+                        <strong>1 FREE Haircut</strong> every 2 months
+                      </span>
                     </li>
                     <li className="flex items-start gap-3">
                       <Icon name="check_circle" className="text-primary mt-1 text-[18px]" />
-                      <span><strong>Priority Booking</strong> for appointments</span>
+                      <span>
+                        <strong>Priority Booking</strong> for appointments
+                      </span>
                     </li>
                   </ul>
                 </div>

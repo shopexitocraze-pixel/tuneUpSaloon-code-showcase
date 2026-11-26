@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { getBookings, updateBookingStatus, Booking } from "@/lib/bookingStore";
-import { getGalleryImages, addGalleryImage, removeGalleryImage, GalleryImage } from "@/lib/galleryStore";
+import {
+  getGalleryImages,
+  addGalleryImage,
+  removeGalleryImage,
+  GalleryImage,
+} from "@/lib/galleryStore";
 import { Icon } from "@/components/site/Icon";
 
 export const Route = createFileRoute("/admin")({
@@ -44,8 +49,12 @@ function AdminPanel() {
     setGalleryImages(getGalleryImages());
   };
 
-  const activeBookings = bookings.filter(b => b.status === "active").sort((a, b) => a.bookedAt - b.bookedAt);
-  const pastBookings = bookings.filter(b => b.status !== "active").sort((a, b) => b.bookedAt - a.bookedAt);
+  const activeBookings = bookings
+    .filter((b) => b.status === "active")
+    .sort((a, b) => a.bookedAt - b.bookedAt);
+  const pastBookings = bookings
+    .filter((b) => b.status !== "active")
+    .sort((a, b) => b.bookedAt - a.bookedAt);
 
   return (
     <div className="min-h-screen bg-background p-8">
@@ -74,7 +83,10 @@ function AdminPanel() {
                 </thead>
                 <tbody>
                   {activeBookings.map((b, index) => (
-                    <tr key={b.id} className="border-b border-outline-variant/10 hover:bg-surface-low transition-colors text-on-surface">
+                    <tr
+                      key={b.id}
+                      className="border-b border-outline-variant/10 hover:bg-surface-low transition-colors text-on-surface"
+                    >
                       <td className="p-4 font-bold text-primary">{index + 1}</td>
                       <td className="p-4 font-mono">{b.id}</td>
                       <td className="p-4">{b.name}</td>
@@ -110,7 +122,7 @@ function AdminPanel() {
           {pastBookings.length === 0 ? (
             <p className="body-md text-on-surface-variant italic">No past bookings.</p>
           ) : (
-             <div className="overflow-x-auto">
+            <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse opacity-70">
                 <thead>
                   <tr className="border-b border-outline-variant/30 text-on-surface-variant text-sm uppercase tracking-wider">
@@ -121,13 +133,15 @@ function AdminPanel() {
                   </tr>
                 </thead>
                 <tbody>
-                  {pastBookings.map(b => (
+                  {pastBookings.map((b) => (
                     <tr key={b.id} className="border-b border-outline-variant/10 text-on-surface">
                       <td className="p-4 font-mono">{b.id}</td>
                       <td className="p-4">{b.name}</td>
                       <td className="p-4">{b.phone}</td>
                       <td className="p-4 capitalize">
-                        <span className={b.status === "completed" ? "text-green-500" : "text-red-500"}>
+                        <span
+                          className={b.status === "completed" ? "text-green-500" : "text-red-500"}
+                        >
                           {b.status}
                         </span>
                       </td>
@@ -140,11 +154,18 @@ function AdminPanel() {
         </div>
 
         <div className="mt-16">
-          <h2 className="headline-sm text-on-surface mb-6 border-b border-outline-variant/20 pb-2">Gallery Management</h2>
-          
-          <form onSubmit={handleAddImage} className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end">
+          <h2 className="headline-sm text-on-surface mb-6 border-b border-outline-variant/20 pb-2">
+            Gallery Management
+          </h2>
+
+          <form
+            onSubmit={handleAddImage}
+            className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end"
+          >
             <div className="flex-1">
-              <label htmlFor="imageUrl" className="label-md block text-on-surface-variant mb-2">Image URL</label>
+              <label htmlFor="imageUrl" className="label-md block text-on-surface-variant mb-2">
+                Image URL
+              </label>
               <input
                 id="imageUrl"
                 type="url"
@@ -156,7 +177,9 @@ function AdminPanel() {
               />
             </div>
             <div className="flex-1">
-              <label htmlFor="imageAlt" className="label-md block text-on-surface-variant mb-2">Description (Alt Text)</label>
+              <label htmlFor="imageAlt" className="label-md block text-on-surface-variant mb-2">
+                Description (Alt Text)
+              </label>
               <input
                 id="imageAlt"
                 type="text"
@@ -179,7 +202,10 @@ function AdminPanel() {
           ) : (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {galleryImages.map((img) => (
-                <div key={img.id} className="relative group border border-outline-variant/20 rounded-sm overflow-hidden bg-surface-lowest aspect-square">
+                <div
+                  key={img.id}
+                  className="relative group border border-outline-variant/20 rounded-sm overflow-hidden bg-surface-lowest aspect-square"
+                >
                   <img src={img.url} alt={img.alt} className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                     <button

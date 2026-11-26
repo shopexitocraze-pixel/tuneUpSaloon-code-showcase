@@ -40,7 +40,7 @@ export function getActiveBookingForDevice(): Booking | null {
   // For demo purposes, we'll just check if there's any active booking in localStorage
   // since localStorage is per-device.
   const active = bookings.find((b) => b.status === "active");
-  
+
   if (active) {
     // Check expiration (3 hours)
     const threeHours = 3 * 60 * 60 * 1000;
@@ -56,16 +56,19 @@ export function getActiveBookingForDevice(): Booking | null {
 
 export function updateBookingStatus(id: string, status: "completed" | "expired" | "active") {
   const bookings = getBookings();
-  const index = bookings.findIndex(b => b.id === id);
-  if (index !== -1) {
-    bookings[index].status = status;
+  const index = bookings.findIndex((b) => b.id === id);
+  const booking = index !== -1 ? bookings[index] : undefined;
+  if (booking) {
+    booking.status = status;
     saveBookings(bookings);
   }
 }
 
 export function getQueuePosition(id: string): number {
   const bookings = getBookings();
-  const activeBookings = bookings.filter(b => b.status === "active").sort((a, b) => a.bookedAt - b.bookedAt);
-  const index = activeBookings.findIndex(b => b.id === id);
+  const activeBookings = bookings
+    .filter((b) => b.status === "active")
+    .sort((a, b) => a.bookedAt - b.bookedAt);
+  const index = activeBookings.findIndex((b) => b.id === id);
   return index !== -1 ? index : 0;
 }

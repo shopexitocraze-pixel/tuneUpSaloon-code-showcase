@@ -51,7 +51,9 @@ export function Footer() {
           </p>
           <p className="body-md mb-4 text-on-surface-variant">
             <Icon name="phone" className="inline-block mr-2 align-middle text-[18px]" />
-            <a href="tel:9962226022" className="hover:text-primary">9962226022</a>
+            <a href="tel:9962226022" className="hover:text-primary">
+              9962226022
+            </a>
           </p>
           <p className="body-md text-on-surface-variant">
             Mon - Sun: 8:00 AM - 9:00 PM <br />
@@ -65,7 +67,11 @@ export function Footer() {
         </div>
         <div className="flex gap-8">
           {["Privacy Policy", "Terms of Service", "Careers"].map((item) => (
-            <a key={item} href="#" className="text-[14px] text-on-surface-variant hover:text-primary">
+            <a
+              key={item}
+              href="#"
+              className="text-[14px] text-on-surface-variant hover:text-primary"
+            >
               {item}
             </a>
           ))}
