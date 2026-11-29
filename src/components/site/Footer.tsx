@@ -32,13 +32,18 @@ export function Footer() {
         <div>
           <h4 className="label-md mb-6 uppercase tracking-widest text-on-surface">Navigation</h4>
           <ul className="space-y-4">
-            {["Services", "Barbers", "Shop", "Contact"].map((item) => (
-              <li key={item}>
+            {[
+              { label: "Services", href: "#services" },
+              { label: "Barbers", href: "#about" },
+              { label: "Shop", href: "#gallery" },
+              { label: "Contact", href: "#contact" },
+            ].map((item) => (
+              <li key={item.label}>
                 <a
-                  href="#"
+                  href={item.href}
                   className="body-md text-on-surface-variant transition-colors hover:text-primary"
                 >
-                  {item}
+                  {item.label}
                 </a>
               </li>
             ))}

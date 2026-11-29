@@ -113,6 +113,14 @@
     font-weight: 600;
   }
 
+  .display-sm {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 44px;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
   .headline-md {
     font-family: var(--font-display);
     font-size: 32px;
@@ -135,10 +143,26 @@
     font-weight: 600;
   }
 
+  .title-md {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 26px;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+  }
+
   .label-md {
     font-family: var(--font-body);
     font-size: 14px;
     line-height: 20px;
+    letter-spacing: 0.1em;
+    font-weight: 500;
+  }
+
+  .label-sm {
+    font-family: var(--font-body);
+    font-size: 12px;
+    line-height: 16px;
     letter-spacing: 0.1em;
     font-weight: 500;
   }
@@ -151,5 +175,10 @@
   .body-md {
     font-size: 16px;
     line-height: 24px;
+  }
+
+  .body-sm {
+    font-size: 14px;
+    line-height: 20px;
   }
 }

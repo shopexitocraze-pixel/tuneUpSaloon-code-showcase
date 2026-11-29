@@ -8,11 +8,9 @@ import { CatalogModal } from "@/components/site/CatalogModal";
 import { GalleryModal } from "@/components/site/GalleryModal";
 import { useGallery } from "@/lib/queries";
 
-const HERO_IMG = "/tus-bg.png";
-const RAZOR_IMG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuBpJd5hrVWjiacLa6uq2s-59cb0LMFTj4bw9wET3PGXVdYLwh7gVDHLMpQQGyrz4oBFZjPjImjaGHzUJ_Ids4E-ssrO5hKOkzBlv3fNGNJFc7aA1rhPNoTgf0AXCK5E4W02NqtPpk8BljUHVQzvkF2u1D3Ynq_-3Dh6UfsbcHQHcv5PSSiyXxR8vvXq_akzrYvoO8PmkHKnW9g2yW8pLqO-i0rqyluHgTB2rgV61fAzmrfb-YOjZzOPkw";
-const TOOLS_IMG =
-  "https://lh3.googleusercontent.com/aida-public/AB6AXuAeZEMF-6TZXeHI-nbfSJJPogyqxTlftKGPYRxxwKh66OypEnILvW52WRd8vKcmDBhoDd7FmbanAl0xYagRFLFj8LqxdJiH4i10_bb6P0_NVsjak9-KhixIKqPCadegVhby0cjiIBBNt7ovkejjoHW9mTx62Gv1qcjOC8ENIktUMMS4Z3FUXLjM6CA72SVF6mSdeRufmyLv5dcjTrXN1MyRTHoOfSx7A3kBQvmRnfjh-ttTIAwZt_RVw";
+const HERO_IMG = "/tus-bg.jpg";
+const RAZOR_IMG = "/img/razor.jpg";
+const TOOLS_IMG = "/img/tools.jpg";
 
 const SERVICES = [
   { name: "Hair Cut", price: "₹150", category: "essential" },
