@@ -1,11 +1,13 @@
 import { createFileRoute, useRouter } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { loginFn, logoutFn, meFn, updateBookingStatusFn } from "@/fns/admin";
 import { addGalleryImageFn, getGalleryFn, removeGalleryImageFn } from "@/fns/gallery";
-import { queryKeys, useAdminBookings } from "@/lib/queries";
+import { saveMenuFn } from "@/fns/menu";
+import { queryKeys, useAdminBookings, useMenu } from "@/lib/queries";
 import { Icon } from "@/components/site/Icon";
-import type { GalleryImage } from "@/lib/server/db";
+import type { GalleryImage, Menu } from "@/lib/server/db";
+import { DEFAULT_MENU } from "@/lib/server/menuDefaults";
 
 export const Route = createFileRoute("/admin")({
   // Runs server-side during SSR, so the login form / dashboard is in the HTML.
@@ -21,6 +23,7 @@ function AdminPanel() {
   const refreshSession = () => {
     void router.invalidate();
     void queryClient.invalidateQueries({ queryKey: queryKeys.gallery });
+    void queryClient.invalidateQueries({ queryKey: queryKeys.menu });
     void queryClient.invalidateQueries({ queryKey: queryKeys.adminBookings });
   };
 
@@ -108,6 +111,17 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
     queryKey: queryKeys.gallery,
     queryFn: () => getGalleryFn(),
   });
+  const { data: menu = DEFAULT_MENU } = useMenu();
+
+  // Local draft of the pricing menu. While pristine it mirrors whatever the query
+  // returns (placeholder → fetched values); once the admin types, it stops syncing
+  // so an in-flight fetch can never clobber their edits.
+  const [menuDraft, setMenuDraft] = useState<Menu | null>(null);
+  const [menuDirty, setMenuDirty] = useState(false);
+  useEffect(() => {
+    if (!menuDirty) setMenuDraft(menu);
+  }, [menu, menuDirty]);
+  const currentMenu = menuDraft ?? menu;
 
   const [newImageUrl, setNewImageUrl] = useState("");
   const [newImageAlt, setNewImageAlt] = useState("");
@@ -136,6 +150,47 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
     mutationFn: (id: string) => removeGalleryImageFn({ data: { id } }),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: queryKeys.gallery }),
   });
+
+  const saveMenu = useMutation({
+    mutationFn: (input: Menu) => saveMenuFn({ data: input }),
+    onSuccess: () => {
+      setMenuDirty(false);
+      void queryClient.invalidateQueries({ queryKey: queryKeys.menu });
+    },
+  });
+
+  const updateService = (index: number, field: "name" | "price", value: string) => {
+    setMenuDirty(true);
+    saveMenu.reset();
+    setMenuDraft((previous) => {
+      const base = previous ?? menu;
+      return {
+        ...base,
+        services: base.services.map((service, i) =>
+          i === index ? { ...service, [field]: value } : service,
+        ),
+      };
+    });
+  };
+
+  const updateCombo = (field: "title" | "price", value: string) => {
+    setMenuDirty(true);
+    saveMenu.reset();
+    setMenuDraft((previous) => {
+      const base = previous ?? menu;
+      return { ...base, combo: { ...base.combo, [field]: value } };
+    });
+  };
+
+  const menuStatus = saveMenu.isPending
+    ? "Saving…"
+    : saveMenu.isError
+      ? (saveMenu.error instanceof Error ? saveMenu.error.message : "Save failed.").slice(0, 200)
+      : menuDirty
+        ? "Unsaved changes"
+        : saveMenu.isSuccess
+          ? "Saved."
+          : "";
 
   const activeBookings = bookings
     .filter((booking) => booking.status === "active")
@@ -258,8 +313,89 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
 
         <div className="mt-16">
           <h2 className="headline-sm mb-6 border-b border-outline-variant/20 pb-2 text-on-surface">
-            Gallery Management
+            Services &amp; Pricing
           </h2>
+
+          <div className="mb-6 grid gap-8 md:grid-cols-2">
+            <div>
+              <p className="label-md mb-4 text-on-surface-variant">Core Services</p>
+              <div className="space-y-3">
+                {currentMenu.services.map((service, index) => (
+                  <div key={index} className="grid grid-cols-[1fr_110px] gap-3">
+                    <input
+                      type="text"
+                      aria-label={`Core service ${index + 1} name`}
+                      value={service.name}
+                      maxLength={80}
+                      onChange={(event) => updateService(index, "name", event.target.value)}
+                      className="border border-outline-variant/40 bg-surface-lowest px-3 py-2 text-on-surface focus:border-primary focus:outline-none"
+                    />
+                    <input
+                      type="text"
+                      aria-label={`Core service ${index + 1} price`}
+                      value={service.price}
+                      maxLength={24}
+                      onChange={(event) => updateService(index, "price", event.target.value)}
+                      className="border border-outline-variant/40 bg-surface-lowest px-3 py-2 text-on-surface focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <p className="label-md mb-4 text-on-surface-variant">Combo Offer</p>
+              <div className="space-y-3">
+                <label className="block">
+                  <span className="body-sm mb-1 block text-on-surface-variant">Title</span>
+                  <input
+                    type="text"
+                    value={currentMenu.combo.title}
+                    maxLength={80}
+                    onChange={(event) => updateCombo("title", event.target.value)}
+                    className="w-full border border-outline-variant/40 bg-surface-lowest px-3 py-2 text-on-surface focus:border-primary focus:outline-none"
+                  />
+                </label>
+                <label className="block">
+                  <span className="body-sm mb-1 block text-on-surface-variant">Price</span>
+                  <input
+                    type="text"
+                    value={currentMenu.combo.price}
+                    maxLength={24}
+                    onChange={(event) => updateCombo("price", event.target.value)}
+                    className="w-full border border-outline-variant/40 bg-surface-lowest px-3 py-2 text-on-surface focus:border-primary focus:outline-none"
+                  />
+                </label>
+                <p className="body-sm text-on-surface-variant opacity-70">
+                  Subtitle below the title on the home page stays fixed.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <button
+              onClick={() => saveMenu.mutate(currentMenu)}
+              disabled={saveMenu.isPending}
+              className="bg-primary px-6 py-2 uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+            >
+              {saveMenu.isPending ? "Saving…" : "Save Changes"}
+            </button>
+            {menuStatus ? (
+              <p
+                role="status"
+                className={`body-sm ${
+                  saveMenu.isError ? "text-red-600" : "text-on-surface-variant"
+                }`}
+              >
+                {menuStatus}
+              </p>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="mt-16">
+          <h2 className="headline-sm mb-6 text-on-surface">Gallery Management</h2>
 
           <form
             onSubmit={(event) => {

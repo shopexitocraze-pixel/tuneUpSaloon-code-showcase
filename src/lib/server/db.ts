@@ -40,6 +40,29 @@ export interface GalleryImage {
   addedAt: number;
 }
 
+export interface ServiceItem {
+  name: string;
+  price: string;
+}
+
+export interface ComboOffer {
+  title: string;
+  price: string;
+}
+
+/** Public shape of the pricing menu rendered on the home page. */
+export interface Menu {
+  services: ServiceItem[];
+  combo: ComboOffer;
+}
+
+export interface MenuDoc extends Menu {
+  _id?: ObjectId;
+  /** Single-document collection; always keyed `"main"`. */
+  key: "main";
+  updatedAt: number;
+}
+
 type GlobalWithMongo = typeof globalThis & {
   __mongoClient?: Promise<MongoClient>;
   __mongoIndexes?: Promise<void>;
@@ -62,6 +85,7 @@ async function getDb(): Promise<Db> {
       db.collection("bookings").createIndex({ code: 1 }, { unique: true }),
       db.collection("bookings").createIndex({ status: 1, bookedAt: 1 }),
       db.collection("gallery").createIndex({ addedAt: 1 }),
+      db.collection("menu").createIndex({ key: 1 }, { unique: true }),
     ]).then(() => undefined);
   }
   await globalScope.__mongoIndexes;
@@ -75,6 +99,10 @@ export async function bookings(): Promise<Collection<BookingDoc>> {
 
 export async function gallery(): Promise<Collection<GalleryDoc>> {
   return (await getDb()).collection<GalleryDoc>("gallery");
+}
+
+export async function menu(): Promise<Collection<MenuDoc>> {
+  return (await getDb()).collection<MenuDoc>("menu");
 }
 
 export function toBooking(doc: BookingDoc): Booking {

@@ -6,22 +6,12 @@ import { Icon } from "@/components/site/Icon";
 import { BookingModal } from "@/components/site/BookingModal";
 import { CatalogModal } from "@/components/site/CatalogModal";
 import { GalleryModal } from "@/components/site/GalleryModal";
-import { useGallery } from "@/lib/queries";
+import { useGallery, useMenu } from "@/lib/queries";
+import { DEFAULT_MENU } from "@/lib/server/menuDefaults";
 
 const HERO_IMG = "/tus-bg.jpg";
 const RAZOR_IMG = "/img/razor.jpg";
 const TOOLS_IMG = "/img/tools.jpg";
-
-const SERVICES = [
-  { name: "Hair Cut", price: "₹150", category: "essential" },
-  { name: "Kids Hair Cut", price: "₹150", category: "essential" },
-  { name: "Beard Trim", price: "₹70", category: "essential" },
-  { name: "Shaving", price: "₹70", category: "essential" },
-  { name: "Hair Styling", price: "₹250", category: "styling" },
-  { name: "Hair Colour", price: "₹250+", category: "styling" },
-  { name: "Facial", price: "₹299", category: "spa" },
-  { name: "Hair Spa", price: "₹399", category: "spa" },
-];
 
 const title = "TUNE UP SALOON | Crafting the Modern Gentleman";
 const description =
@@ -46,6 +36,7 @@ function Index() {
   const [isCatalogModalOpen, setIsCatalogModalOpen] = useState(false);
   const [isGalleryModalOpen, setIsGalleryModalOpen] = useState(false);
   const { data: galleryImages = [] } = useGallery();
+  const { data: menu = DEFAULT_MENU } = useMenu();
   const visibleGalleryImages = galleryImages.slice(0, 4);
 
   return (
@@ -168,13 +159,16 @@ function Index() {
                   Core Services
                 </h3>
                 <ul className="space-y-6">
-                  {SERVICES.map((s) => (
-                    <li key={s.name} className="flex items-center justify-between group">
+                  {menu.services.map((service, index) => (
+                    <li
+                      key={`${service.name}-${index}`}
+                      className="flex items-center justify-between group"
+                    >
                       <span className="body-lg text-on-surface transition-colors group-hover:text-primary">
-                        {s.name}
+                        {service.name}
                       </span>
                       <div className="dotted-leader flex-1 mx-4 opacity-30" />
-                      <span className="title-lg text-primary">{s.price}</span>
+                      <span className="title-lg text-primary">{service.price}</span>
                     </li>
                   ))}
                 </ul>
@@ -195,12 +189,12 @@ function Index() {
                   <h3 className="headline-sm mb-4 uppercase text-on-surface">Combo Offer</h3>
                   <div className="flex items-end justify-between">
                     <div>
-                      <p className="body-lg text-on-surface-variant mb-1">Haircut + Beard</p>
+                      <p className="body-lg text-on-surface-variant mb-1">{menu.combo.title}</p>
                       <p className="body-sm text-on-surface-variant opacity-70">
                         The classic gentleman's combo
                       </p>
                     </div>
-                    <span className="display-sm text-primary">₹200</span>
+                    <span className="display-sm text-primary">{menu.combo.price}</span>
                   </div>
                 </div>
 

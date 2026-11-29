@@ -1,11 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createBookingFn, getMyBookingFn, type MyBooking } from "@/fns/booking";
 import { getGalleryFn } from "@/fns/gallery";
+import { getMenuFn } from "@/fns/menu";
 import { listBookingsFn } from "@/fns/admin";
-import type { Booking, GalleryImage } from "@/lib/server/db";
+import type { Booking, GalleryImage, Menu } from "@/lib/server/db";
+import { DEFAULT_MENU } from "@/lib/server/menuDefaults";
 
 export const queryKeys = {
   gallery: ["gallery"] as const,
+  menu: ["menu"] as const,
   myBooking: (visitorId: string | null) => ["booking", visitorId] as const,
   anyBooking: ["booking"] as const,
   adminBookings: ["admin", "bookings"] as const,
@@ -16,6 +19,19 @@ export function useGallery() {
     queryKey: queryKeys.gallery,
     queryFn: () => getGalleryFn(),
     staleTime: 30_000,
+  });
+}
+
+/**
+ * Pricing menu (Core Services + combo). `placeholderData` renders the defaults
+ * synchronously so the section never flashes empty while the query is in flight.
+ */
+export function useMenu() {
+  return useQuery<Menu>({
+    queryKey: queryKeys.menu,
+    queryFn: () => getMenuFn(),
+    staleTime: 30_000,
+    placeholderData: DEFAULT_MENU,
   });
 }
 
