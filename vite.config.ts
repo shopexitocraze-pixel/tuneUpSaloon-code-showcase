@@ -31,10 +31,13 @@ export default defineConfig({
     tailwindcss(),
     tsConfigPaths({ projects: ["./tsconfig.json"] }),
     tanstackStart({
+      // Server-fn handlers and middleware are stripped from the client build by the
+      // server-fn transform; `server-only` imports are still hard-errors. A blanket
+      // `files: ["**/server/**"]` ban would break `createServerFn().middleware(...)`,
+      // which must be referenced at module scope.
       importProtection: {
         behavior: "error",
         client: {
-          files: ["**/server/**"],
           specifiers: ["server-only"],
         },
       },

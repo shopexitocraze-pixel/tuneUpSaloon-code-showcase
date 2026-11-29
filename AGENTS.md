@@ -13,9 +13,10 @@ npm run format      # prettier
 ## Conventions
 
 - Package manager is **npm**. Do not add `bun.lock`, `yarn.lock`, or `pnpm-lock.yaml`.
-- Server-only code lives in `src/lib/server/` (env, db, auth) and must never be imported
-  by client components. Shared entry points for the client are the `createServerFn`
-  definitions in `src/fns/`.
+- Server-only code lives in `src/lib/server/` (env, db, auth). It must only be reached
+  from inside `createServerFn(...)` handlers/middleware, which the build strips from the
+  client bundle — never import it from a component. Shared entry points for the client
+  are the `createServerFn` definitions in `src/fns/`.
 - Secrets are read from `process.env` (never `import.meta.env`), and never use the
   `VITE_` prefix for them — Vite inlines `VITE_*` into the browser bundle.
 - Never commit `.env`. Keep `.env.example` in sync when you add a key.
