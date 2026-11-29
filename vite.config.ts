@@ -6,20 +6,31 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
+/** Secrets read through src/lib/server/env.ts. Keep in sync with .env.example. */
+const SERVER_ENV_KEYS = ["ADMIN_PASSWORD", "SESSION_SECRET", "MONGODB_URI", "MONGODB_DB"];
+
 /**
  * Loads .env into process.env so server functions can read secrets (ADMIN_PASSWORD,
  * MONGODB_URI, ...) during local dev. On Vercel the platform already injects them,
- * so this never overwrites what the platform provides.
+ * so anything missing from the files is left untouched.
  */
 function envToProcessEnv(): Plugin {
   return {
     name: "app:load-dotenv",
     config(_config, { mode }) {
+      // loadEnv(..., "") copies process.env back over the parsed file values (an empty
+      // prefix matches every key), so a value written by an earlier run would shadow an
+      // edit to `.env` forever. Drop our keys first so the file always wins, then keep
+      // the old value only for keys the files don't mention (shell/OS provided).
+      const carried: Record<string, string | undefined> = {};
+      for (const key of SERVER_ENV_KEYS) {
+        carried[key] = process.env[key];
+        delete process.env[key];
+      }
       const env = loadEnv(mode, process.cwd(), "");
-      for (const [key, value] of Object.entries(env)) {
-        if (process.env[key] === undefined) {
-          process.env[key] = value;
-        }
+      for (const key of SERVER_ENV_KEYS) {
+        if (key in env) process.env[key] = env[key];
+        else if (carried[key] !== undefined) process.env[key] = carried[key];
       }
     },
   };

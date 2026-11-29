@@ -45,7 +45,14 @@ function LoginScreen({ onLogin }: { onLogin: () => void }) {
         setError("Incorrect password.");
       }
     },
-    onError: () => setError("Login failed. Please try again."),
+    onError: (cause) =>
+      // Surface config problems (empty/missing ADMIN_PASSWORD) instead of a generic
+      // retry message — "try again" is useless when the server can't read the secret.
+      setError(
+        cause instanceof Error && cause.message.startsWith("Missing environment variable")
+          ? cause.message
+          : "Login failed. Please try again.",
+      ),
   });
 
   return (
