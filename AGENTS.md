@@ -19,7 +19,8 @@ npm run format      # prettier
   are the `createServerFn` definitions in `src/fns/`.
 - Secrets are read from `process.env` (never `import.meta.env`), and never use the
   `VITE_` prefix for them — Vite inlines `VITE_*` into the browser bundle.
-- Never commit `.env`. Keep `.env.example` in sync when you add a key.
+- Never commit `.env` or `.env.example` — both are gitignored and out of history. When you
+  add a key, document it in the README environment table instead.
 - Do not rewrite published git history (no force push / rebase of pushed commits).
 - Tailwind v4: design tokens and typography utilities live in `src/styles.css`. If a
   class like `body-sm` or `display-sm` is used in JSX it must be defined there too.

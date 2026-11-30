@@ -19,7 +19,6 @@ dist-ssr
 # Environment — never commit secrets
 .env
 .env.*
-!.env.example
 
 # Vercel
 .vercel/

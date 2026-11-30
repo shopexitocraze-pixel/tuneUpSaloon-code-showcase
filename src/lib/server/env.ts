@@ -19,7 +19,7 @@ export function requireEnv(name: string): string {
     const where =
       process.env["VERCEL"] === "1"
         ? "add it in Vercel → Project Settings → Environment Variables"
-        : "copy `.env.example` to `.env` and fill it in";
+        : "create `.env` with the four keys listed in the README";
     throw new Error(`Missing environment variable "${name}" — ${where}.`);
   }
   return value;

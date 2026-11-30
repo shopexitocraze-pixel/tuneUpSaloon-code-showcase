@@ -6,7 +6,7 @@ import viteReact from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import tsConfigPaths from "vite-tsconfig-paths";
 
-/** Secrets read through src/lib/server/env.ts. Keep in sync with .env.example. */
+/** Secrets read through src/lib/server/env.ts. Keep in sync with the README env table. */
 const SERVER_ENV_KEYS = ["ADMIN_PASSWORD", "SESSION_SECRET", "MONGODB_URI", "MONGODB_DB"];
 
 /**

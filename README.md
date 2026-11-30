@@ -20,13 +20,14 @@ Single-page marketing + digital queue site for TUNE UP SALOON (barbershop), buil
 
 ```sh
 npm install
-cp .env.example .env   # then fill in the values
+# create a local `.env` (see the table below) — it is gitignored
 npm run dev
 ```
 
 ## Environment variables
 
-`.env` is gitignored. On Vercel the same keys are set as project environment variables
+`.env` and `.env.example` are gitignored and never committed — create `.env` locally
+with the four keys below. On Vercel the same keys are set as project environment variables
 (they must **not** be prefixed with `VITE_` — that prefix exposes them to the browser).
 
 | Key              | Purpose                                               |
