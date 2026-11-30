@@ -119,7 +119,7 @@ function Index() {
                   grooming. Founded on the principles of traditional barbering, we blend
                   centuries-old techniques with modern precision.
                 </p>
-                <p className="body-md mb-10 leading-relaxed text-on-surface-variant">
+                <p className="body-lg mb-6 leading-relaxed text-on-surface">
                   Every service is a dialogue between the barber and the client, ensuring that each
                   cut, shave, and sculpt is as unique as the man in the chair. We believe in the
                   permanence of style and the power of a well-crafted appearance.
