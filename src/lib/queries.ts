@@ -3,12 +3,14 @@ import { createBookingFn, getMyBookingFn, type MyBooking } from "@/fns/booking";
 import { getGalleryFn } from "@/fns/gallery";
 import { getMenuFn } from "@/fns/menu";
 import { listBookingsFn } from "@/fns/admin";
-import type { Booking, GalleryImage, Menu } from "@/lib/server/db";
+import { listBillsFn } from "@/fns/billing";
+import type { Bill, Booking, GalleryImage, Menu } from "@/lib/server/db";
 import { DEFAULT_MENU } from "@/lib/server/menuDefaults";
 
 export const queryKeys = {
   gallery: ["gallery"] as const,
   menu: ["menu"] as const,
+  bills: ["admin", "bills"] as const,
   myBooking: (visitorId: string | null) => ["booking", visitorId] as const,
   anyBooking: ["booking"] as const,
   adminBookings: ["admin", "bookings"] as const,
@@ -62,6 +64,17 @@ export function useAdminBookings(enabled: boolean, refetchInterval = 5000) {
     queryFn: () => listBookingsFn(),
     enabled,
     refetchInterval,
+    retry: false,
+  });
+}
+
+/** All bills, newest first — feeds the billing table, revenue totals and CSV export. */
+export function useBills(enabled: boolean) {
+  return useQuery<Bill[]>({
+    queryKey: queryKeys.bills,
+    queryFn: () => listBillsFn(),
+    enabled,
+    staleTime: 15_000,
     retry: false,
   });
 }

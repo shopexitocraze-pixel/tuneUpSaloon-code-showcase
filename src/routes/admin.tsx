@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loginFn, logoutFn, meFn, updateBookingStatusFn } from "@/fns/admin";
 import { addGalleryImageFn, getGalleryFn, removeGalleryImageFn } from "@/fns/gallery";
 import { saveMenuFn } from "@/fns/menu";
+import { BillingSection } from "@/components/admin/BillingSection";
 import { queryKeys, useAdminBookings, useMenu } from "@/lib/queries";
 import { Icon } from "@/components/site/Icon";
 import type { GalleryImage, Menu } from "@/lib/server/db";
@@ -197,11 +198,29 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
     .sort((a, b) => a.bookedAt - b.bookedAt);
   const pastBookings = bookings.filter((booking) => booking.status !== "active");
 
+  const navLinks = [
+    { id: "bookings", label: "Bookings" },
+    { id: "billing", label: "Billing" },
+    { id: "services", label: "Services" },
+    { id: "gallery", label: "Gallery" },
+  ];
+
   return (
-    <div className="min-h-screen bg-background p-8">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-8 flex items-center justify-between border-b border-primary/20 pb-4">
-          <h1 className="display-sm uppercase tracking-widest text-primary">Admin Dashboard</h1>
+    <div className="min-h-screen bg-background">
+      <nav className="sticky top-0 z-30 border-b border-outline-variant/20 bg-background/95 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-8 py-4">
+          <span className="label-md uppercase tracking-widest text-primary">Tune Up Admin</span>
+          <div className="flex flex-wrap gap-6">
+            {navLinks.map((link) => (
+              <a
+                key={link.id}
+                href={`#${link.id}`}
+                className="label-md uppercase tracking-widest text-on-surface-variant transition-colors hover:text-primary"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
           <button
             onClick={() => logout.mutate()}
             className="label-md border border-outline-variant/40 px-4 py-2 uppercase tracking-widest text-on-surface-variant transition-colors hover:border-primary hover:text-primary"
@@ -209,8 +228,14 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
             Log out
           </button>
         </div>
+      </nav>
 
-        <div className="mb-12">
+      <div className="mx-auto max-w-5xl px-8 py-8">
+        <div className="mb-8 border-b border-primary/20 pb-4">
+          <h1 className="display-sm uppercase tracking-widest text-primary">Admin Dashboard</h1>
+        </div>
+
+        <div id="bookings" className="mb-12 scroll-mt-24">
           <h2 className="headline-sm mb-6 text-on-surface">Active Queue</h2>
           {activeBookings.length === 0 ? (
             <p className="body-md italic text-on-surface-variant">No active bookings right now.</p>
@@ -311,7 +336,9 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           )}
         </div>
 
-        <div className="mt-16">
+        <BillingSection />
+
+        <div id="services" className="mt-16 scroll-mt-24">
           <h2 className="headline-sm mb-6 border-b border-outline-variant/20 pb-2 text-on-surface">
             Services &amp; Pricing
           </h2>
@@ -394,7 +421,7 @@ function Dashboard({ onLogout }: { onLogout: () => void }) {
           </div>
         </div>
 
-        <div className="mt-16">
+        <div id="gallery" className="mt-16 scroll-mt-24">
           <h2 className="headline-sm mb-6 text-on-surface">Gallery Management</h2>
 
           <form

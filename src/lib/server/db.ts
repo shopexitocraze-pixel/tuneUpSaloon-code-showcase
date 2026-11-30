@@ -63,6 +63,43 @@ export interface MenuDoc extends Menu {
   updatedAt: number;
 }
 
+/** One line of a bill — price is the unit price in rupees. */
+export interface BillLine {
+  service: string;
+  qty: number;
+  price: number;
+}
+
+/** Public, JSON-safe bill (never leaks `_id`). */
+export interface Bill {
+  id: string;
+  billNo: string;
+  /** Billing date as `YYYY-MM-DD` (what the shop writes on the invoice). */
+  date: string;
+  customer: string;
+  items: BillLine[];
+  subtotal: number;
+  taxPercent: number;
+  taxAmount: number;
+  total: number;
+  note: string;
+  createdAt: number;
+}
+
+export interface BillDoc {
+  _id?: ObjectId;
+  billNo: string;
+  date: string;
+  customer: string;
+  items: BillLine[];
+  subtotal: number;
+  taxPercent: number;
+  taxAmount: number;
+  total: number;
+  note: string;
+  createdAt: number;
+}
+
 type GlobalWithMongo = typeof globalThis & {
   __mongoClient?: Promise<MongoClient>;
   __mongoIndexes?: Promise<void>;
@@ -86,6 +123,8 @@ async function getDb(): Promise<Db> {
       db.collection("bookings").createIndex({ status: 1, bookedAt: 1 }),
       db.collection("gallery").createIndex({ addedAt: 1 }),
       db.collection("menu").createIndex({ key: 1 }, { unique: true }),
+      db.collection("bills").createIndex({ date: 1 }),
+      db.collection("bills").createIndex({ createdAt: -1 }),
     ]).then(() => undefined);
   }
   await globalScope.__mongoIndexes;
@@ -103,6 +142,41 @@ export async function gallery(): Promise<Collection<GalleryDoc>> {
 
 export async function menu(): Promise<Collection<MenuDoc>> {
   return (await getDb()).collection<MenuDoc>("menu");
+}
+
+export async function bills(): Promise<Collection<BillDoc>> {
+  return (await getDb()).collection<BillDoc>("bills");
+}
+
+export function toBill(doc: BillDoc): Bill {
+  return {
+    id: doc._id ? doc._id.toHexString() : "",
+    billNo: doc.billNo,
+    date: doc.date,
+    customer: doc.customer,
+    items: doc.items,
+    subtotal: doc.subtotal,
+    taxPercent: doc.taxPercent,
+    taxAmount: doc.taxAmount,
+    total: doc.total,
+    note: doc.note,
+    createdAt: doc.createdAt,
+  };
+}
+
+/**
+ * Sequential invoice number (`INV-0001`, `INV-0002`, …) — auditors expect a gapless
+ * series, so the counter is an atomic `$inc` rather than a count of documents.
+ */
+export async function nextBillNumber(): Promise<string> {
+  const counters = (await getDb()).collection<{ _id: string; seq: number }>("counters");
+  const doc = await counters.findOneAndUpdate(
+    { _id: "bill" },
+    { $inc: { seq: 1 } },
+    { upsert: true, returnDocument: "after" },
+  );
+  const seq = doc?.seq ?? 1;
+  return `INV-${String(seq).padStart(4, "0")}`;
 }
 
 export function toBooking(doc: BookingDoc): Booking {
