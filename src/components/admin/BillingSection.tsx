@@ -42,8 +42,7 @@ interface BillInput {
 let itemKey = 1;
 const blankItem = (): DraftItem => ({ key: itemKey++, service: "", qty: "1", price: "" });
 
-const inputClass =
-  "w-full border border-outline-variant/40 bg-surface-lowest px-3 py-2 text-on-surface focus:border-primary focus:outline-none";
+const inputClass = "admin-input";
 
 export function BillingSection() {
   const queryClient = useQueryClient();
@@ -153,37 +152,29 @@ export function BillingSection() {
     : "All time";
 
   return (
-    <div id="billing" className="mt-16 scroll-mt-24">
-      <h2 className="headline-sm mb-6 border-b border-outline-variant/20 pb-2 text-on-surface">
-        Billing &amp; Revenue
-      </h2>
-
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        <div className="border border-outline-variant/30 bg-surface-container p-5">
-          <p className="label-sm uppercase tracking-widest text-on-surface-variant">
-            Revenue · {periodLabel}
-          </p>
-          <p className="display-sm mt-2 text-primary">{rupees(revenue)}</p>
+    <div>
+      <div className="mb-6 grid gap-4 sm:grid-cols-3">
+        <div className="admin-stat">
+          <span className="admin-stat-label">Revenue · {periodLabel}</span>
+          <span className="admin-stat-value text-primary">{rupees(revenue)}</span>
         </div>
-        <div className="border border-outline-variant/30 bg-surface-container p-5">
-          <p className="label-sm uppercase tracking-widest text-on-surface-variant">Bills</p>
-          <p className="display-sm mt-2 text-on-surface">{filtered.length}</p>
+        <div className="admin-stat">
+          <span className="admin-stat-label">Bills</span>
+          <span className="admin-stat-value">{filtered.length}</span>
         </div>
-        <div className="border border-outline-variant/30 bg-surface-container p-5">
-          <p className="label-sm uppercase tracking-widest text-on-surface-variant">
-            Tax collected
-          </p>
-          <p className="display-sm mt-2 text-on-surface">{rupees(taxCollected)}</p>
+        <div className="admin-stat">
+          <span className="admin-stat-label">Tax collected</span>
+          <span className="admin-stat-value">{rupees(taxCollected)}</span>
         </div>
       </div>
 
       <div className="mb-8 flex flex-wrap items-end gap-4">
         <label className="block">
-          <span className="label-md mb-2 block text-on-surface-variant">Period</span>
+          <span className="admin-label">Period</span>
           <select
             value={period}
             onChange={(event) => setPeriod(event.target.value)}
-            className="border border-outline-variant/40 bg-surface-lowest px-3 py-2 text-on-surface focus:border-primary focus:outline-none"
+            className="admin-input !w-auto"
           >
             <option value="">All months</option>
             {months.map((month) => (
@@ -196,22 +187,18 @@ export function BillingSection() {
             ))}
           </select>
         </label>
-        <button
-          onClick={exportCsv}
-          disabled={filtered.length === 0}
-          className="flex items-center gap-2 border border-primary px-4 py-2 uppercase tracking-widest text-primary transition-colors hover:bg-primary hover:text-primary-foreground disabled:opacity-50"
-        >
+        <button onClick={exportCsv} disabled={filtered.length === 0} className="admin-btn">
           <Icon name="download" className="text-[18px]" />
           Download CSV
         </button>
       </div>
 
-      <form onSubmit={submit} className="mb-10 border border-outline-variant/30 bg-surface-low p-6">
-        <h3 className="title-md mb-4 uppercase text-on-surface">New Bill</h3>
+      <form onSubmit={submit} className="admin-card mb-10">
+        <h3 className="admin-h2 mb-4">New Bill</h3>
 
         <div className="mb-4 grid gap-4 sm:grid-cols-3">
           <label className="block">
-            <span className="body-sm mb-1 block text-on-surface-variant">Bill date</span>
+            <span className="admin-label">Bill date</span>
             <input
               type="date"
               value={date}
@@ -220,7 +207,7 @@ export function BillingSection() {
             />
           </label>
           <label className="block">
-            <span className="body-sm mb-1 block text-on-surface-variant">Customer (optional)</span>
+            <span className="admin-label">Customer (optional)</span>
             <input
               type="text"
               value={customer}
@@ -231,7 +218,7 @@ export function BillingSection() {
             />
           </label>
           <label className="block">
-            <span className="body-sm mb-1 block text-on-surface-variant">Tax %</span>
+            <span className="admin-label">Tax %</span>
             <input
               type="number"
               min={0}
@@ -251,11 +238,9 @@ export function BillingSection() {
         </datalist>
 
         <div className="mb-2 grid grid-cols-[1fr_72px_112px_36px] gap-2 sm:grid-cols-[1fr_72px_112px_36px]">
-          <span className="label-sm uppercase tracking-widest text-on-surface-variant">
-            Service
-          </span>
-          <span className="label-sm uppercase tracking-widest text-on-surface-variant">Qty</span>
-          <span className="label-sm uppercase tracking-widest text-on-surface-variant">Price</span>
+          <span className="admin-label !mb-0">Service</span>
+          <span className="admin-label !mb-0">Qty</span>
+          <span className="admin-label !mb-0">Price</span>
           <span />
         </div>
 
@@ -294,7 +279,7 @@ export function BillingSection() {
                 aria-label="Remove line"
                 disabled={items.length === 1}
                 onClick={() => setItems((current) => current.filter((row) => row.key !== item.key))}
-                className="flex items-center justify-center border border-outline-variant/40 text-on-surface-variant transition-colors hover:border-red-500 hover:text-red-500 disabled:opacity-30"
+                className="admin-btn flex h-[38px] w-9 items-center justify-center !px-0 text-on-surface-variant disabled:opacity-30"
               >
                 <Icon name="close" className="text-[18px]" />
               </button>
@@ -305,13 +290,13 @@ export function BillingSection() {
         <button
           type="button"
           onClick={() => setItems((current) => [...current, blankItem()])}
-          className="mt-3 flex items-center gap-1 label-sm uppercase tracking-widest text-primary hover:text-primary/80"
+          className="admin-btn mt-3 !border-0 !bg-transparent !px-0 !text-primary"
         >
           <Icon name="add" className="text-[18px]" /> Add line
         </button>
 
         <label className="mt-4 block">
-          <span className="body-sm mb-1 block text-on-surface-variant">Note (optional)</span>
+          <span className="admin-label">Note (optional)</span>
           <input
             type="text"
             value={note}
@@ -322,24 +307,24 @@ export function BillingSection() {
           />
         </label>
 
-        <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-outline-variant/20 pt-4">
-          <div className="body-md space-y-1 text-on-surface-variant">
+        <div className="mt-5 flex flex-wrap items-end justify-between gap-4 border-t border-outline-variant pt-4">
+          <div className="space-y-1 text-sm text-on-surface-variant">
             <p>Subtotal: {rupees(subtotal)}</p>
             <p>
               Tax ({taxRate}%): {rupees(taxAmount)}
             </p>
-            <p className="title-lg text-on-surface">Total: {rupees(grandTotal)}</p>
+            <p className="text-base font-semibold text-on-surface">Total: {rupees(grandTotal)}</p>
           </div>
           <div className="flex items-center gap-4">
             {formError ? (
-              <p role="alert" className="body-sm max-w-xs text-red-600">
+              <p role="alert" className="max-w-xs text-sm text-red-600">
                 {formError}
               </p>
             ) : null}
             <button
               type="submit"
               disabled={createBill.isPending}
-              className="bg-primary px-6 py-2 uppercase tracking-widest text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
+              className="admin-btn admin-btn-primary"
             >
               {createBill.isPending ? "Saving…" : "Create Bill"}
             </button>
@@ -347,47 +332,44 @@ export function BillingSection() {
         </div>
       </form>
 
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left">
+      <div className="admin-card overflow-x-auto !p-0">
+        <table className="admin-table">
           <thead>
-            <tr className="border-b border-outline-variant/30 text-sm uppercase tracking-wider text-on-surface-variant">
-              <th className="p-3">Bill #</th>
-              <th className="p-3">Date</th>
-              <th className="p-3">Customer</th>
-              <th className="p-3">Items</th>
-              <th className="p-3">Subtotal</th>
-              <th className="p-3">Tax</th>
-              <th className="p-3">Total</th>
-              <th className="p-3" />
+            <tr>
+              <th className="admin-th">Bill #</th>
+              <th className="admin-th">Date</th>
+              <th className="admin-th">Customer</th>
+              <th className="admin-th">Items</th>
+              <th className="admin-th">Subtotal</th>
+              <th className="admin-th">Tax</th>
+              <th className="admin-th">Total</th>
+              <th className="admin-th" />
             </tr>
           </thead>
           <tbody>
             {filtered.length === 0 ? (
               <tr>
-                <td colSpan={8} className="p-4 body-md italic text-on-surface-variant">
+                <td colSpan={8} className="admin-td admin-muted italic">
                   No bills for {periodLabel.toLowerCase()}.
                 </td>
               </tr>
             ) : (
               filtered.map((bill: Bill) => (
-                <tr
-                  key={bill.id}
-                  className="border-b border-outline-variant/10 text-on-surface transition-colors hover:bg-surface-low"
-                >
-                  <td className="p-3 font-mono text-primary">{bill.billNo}</td>
-                  <td className="p-3">{bill.date}</td>
-                  <td className="p-3">{bill.customer || "—"}</td>
-                  <td className="p-3 text-sm text-on-surface-variant">
+                <tr key={bill.id}>
+                  <td className="admin-td font-mono text-xs text-primary">{bill.billNo}</td>
+                  <td className="admin-td">{bill.date}</td>
+                  <td className="admin-td">{bill.customer || "—"}</td>
+                  <td className="admin-td text-sm text-on-surface-variant">
                     {bill.items.map((item) => `${item.service} ×${item.qty}`).join(", ")}
                     {bill.note ? <span className="block opacity-70">{bill.note}</span> : null}
                   </td>
-                  <td className="p-3">{rupees(bill.subtotal)}</td>
-                  <td className="p-3 text-sm">
+                  <td className="admin-td">{rupees(bill.subtotal)}</td>
+                  <td className="admin-td text-sm">
                     {rupees(bill.taxAmount)}
                     <span className="text-on-surface-variant"> ({bill.taxPercent}%)</span>
                   </td>
-                  <td className="p-3 font-semibold text-primary">{rupees(bill.total)}</td>
-                  <td className="p-3">
+                  <td className="admin-td font-semibold text-primary">{rupees(bill.total)}</td>
+                  <td className="admin-td">
                     <button
                       aria-label={`Delete ${bill.billNo}`}
                       onClick={() => {
@@ -395,7 +377,7 @@ export function BillingSection() {
                           removeBill.mutate(bill.id);
                         }
                       }}
-                      className="text-on-surface-variant transition-colors hover:text-red-500"
+                      className="text-on-surface-variant transition-colors hover:text-red-600"
                     >
                       <Icon name="delete" className="text-[20px]" />
                     </button>

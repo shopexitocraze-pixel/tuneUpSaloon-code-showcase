@@ -4,7 +4,8 @@ import { getGalleryFn } from "@/fns/gallery";
 import { getMenuFn } from "@/fns/menu";
 import { listBookingsFn } from "@/fns/admin";
 import { listBillsFn } from "@/fns/billing";
-import type { Bill, Booking, GalleryImage, Menu } from "@/lib/server/db";
+import { listUsersFn } from "@/fns/users";
+import type { AdminUser, Bill, Booking, GalleryImage, Menu } from "@/lib/server/db";
 import { DEFAULT_MENU } from "@/lib/server/menuDefaults";
 
 export const queryKeys = {
@@ -14,6 +15,7 @@ export const queryKeys = {
   myBooking: (visitorId: string | null) => ["booking", visitorId] as const,
   anyBooking: ["booking"] as const,
   adminBookings: ["admin", "bookings"] as const,
+  users: ["admin", "users"] as const,
 };
 
 export function useGallery() {
@@ -75,6 +77,17 @@ export function useBills(enabled: boolean) {
     queryFn: () => listBillsFn(),
     enabled,
     staleTime: 15_000,
+    retry: false,
+  });
+}
+
+/** Admin user list (admin role only — staff calls fail at the server). */
+export function useUsers(enabled: boolean) {
+  return useQuery<AdminUser[]>({
+    queryKey: queryKeys.users,
+    queryFn: () => listUsersFn(),
+    enabled,
+    staleTime: 30_000,
     retry: false,
   });
 }

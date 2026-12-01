@@ -182,3 +182,239 @@
     line-height: 20px;
   }
 }
+
+/*
+ * Admin theme — system sans-serif, neutral grays, terracotta for primary actions.
+ * Applied on the /admin layout root. Overriding the base tokens here re-themes every
+ * utility (bg-*, text-*, border-*) and typography class used inside the scope,
+ * because @theme inline binds them to these variables directly. The public site,
+ * which never carries this class, keeps the warm Rye/Cormorant palette.
+ */
+.admin-theme {
+  --font-display:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-body:
+    ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --background: #fafafa;
+  --foreground: #18181b;
+  --surface: #fafafa;
+  --surface-lowest: #ffffff;
+  --surface-low: #f4f4f5;
+  --surface-container: #f4f4f5;
+  --surface-high: #e4e4e7;
+  --on-surface: #18181b;
+  --on-surface-variant: #71717a;
+  --primary: #c1673b;
+  --primary-dim: #e4e4e7;
+  --primary-foreground: #ffffff;
+  --accent: #c1673b;
+  --accent-foreground: #ffffff;
+  --outline-variant: #e4e4e7;
+
+  /* Re-resolve the @theme aliases inside this scope so base-layer rules
+     (* { border-color: var(--color-outline-variant) }) follow the admin palette. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-outline-variant: var(--outline-variant);
+
+  font-family: var(--font-body);
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100vh;
+}
+
+@layer components {
+  .admin-h1 {
+    font-size: 22px;
+    line-height: 30px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--on-surface);
+  }
+
+  .admin-h2 {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+    color: var(--on-surface);
+  }
+
+  .admin-card {
+    background: var(--surface-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+    padding: 20px;
+  }
+
+  .admin-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--on-surface);
+    margin-bottom: 6px;
+  }
+
+  .admin-input {
+    width: 100%;
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-lowest);
+    padding: 8px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: var(--on-surface);
+    border-radius: 6px;
+    outline: none;
+  }
+
+  .admin-input::placeholder {
+    color: var(--on-surface-variant);
+  }
+
+  .admin-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--primary) 18%, transparent);
+  }
+
+  .admin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    border: 1px solid var(--outline-variant);
+    background: var(--surface-lowest);
+    color: var(--on-surface);
+    border-radius: 6px;
+    cursor: pointer;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease,
+      filter 0.15s ease;
+  }
+
+  .admin-btn:hover:not(:disabled) {
+    background: var(--surface-low);
+  }
+
+  .admin-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .admin-btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .admin-btn-primary:hover:not(:disabled) {
+    background: var(--primary);
+    filter: brightness(1.08);
+  }
+
+  .admin-btn-success {
+    color: #15803d;
+    border-color: #bbf7d0;
+    background: #f0fdf4;
+  }
+
+  .admin-btn-success:hover:not(:disabled) {
+    background: #dcfce7;
+  }
+
+  .admin-btn-danger {
+    color: #dc2626;
+    border-color: #fecaca;
+    background: #fef2f2;
+  }
+
+  .admin-btn-danger:hover:not(:disabled) {
+    background: #fee2e2;
+  }
+
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  .admin-th {
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--on-surface-variant);
+    background: var(--surface-low);
+    border-bottom: 1px solid var(--outline-variant);
+    white-space: nowrap;
+  }
+
+  .admin-td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--outline-variant);
+    color: var(--on-surface);
+    vertical-align: middle;
+  }
+
+  .admin-table tbody tr:hover .admin-td {
+    background: var(--surface-low);
+  }
+
+  .admin-nav-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--on-surface-variant);
+    padding: 7px 11px;
+    border-radius: 6px;
+    transition:
+      color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .admin-nav-link:hover {
+    color: var(--on-surface);
+    background: var(--surface-low);
+  }
+
+  .admin-nav-link-active {
+    color: var(--primary);
+    background: color-mix(in oklab, var(--primary) 10%, transparent);
+  }
+
+  .admin-muted {
+    color: var(--on-surface-variant);
+    font-size: 13px;
+  }
+
+  .admin-stat {
+    background: var(--surface-lowest);
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .admin-stat-label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--on-surface-variant);
+  }
+
+  .admin-stat-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--on-surface);
+    font-variant-numeric: tabular-nums;
+  }
+}

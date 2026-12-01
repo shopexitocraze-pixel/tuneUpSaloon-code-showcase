@@ -100,6 +100,30 @@ export interface BillDoc {
   createdAt: number;
 }
 
+export type UserRole = "admin" | "staff";
+
+export interface UserDoc {
+  _id?: ObjectId;
+  /** Lowercase login name, unique across the collection. */
+  username: string;
+  /** `scrypt$N$r$p$salt$hash` — never sent to the client. */
+  passwordHash: string;
+  role: UserRole;
+  /** Deactivated users cannot log in; existing sessions die on next sensitive call. */
+  active: boolean;
+  createdAt: number;
+  updatedAt: number;
+}
+
+/** Public, JSON-safe user (never leaks `passwordHash`). */
+export interface AdminUser {
+  username: string;
+  role: UserRole;
+  active: boolean;
+  createdAt: number;
+  updatedAt: number;
+}
+
 type GlobalWithMongo = typeof globalThis & {
   __mongoClient?: Promise<MongoClient>;
   __mongoIndexes?: Promise<void>;
@@ -125,6 +149,7 @@ async function getDb(): Promise<Db> {
       db.collection("menu").createIndex({ key: 1 }, { unique: true }),
       db.collection("bills").createIndex({ date: 1 }),
       db.collection("bills").createIndex({ createdAt: -1 }),
+      db.collection("users").createIndex({ username: 1 }, { unique: true }),
     ]).then(() => undefined);
   }
   await globalScope.__mongoIndexes;
@@ -146,6 +171,20 @@ export async function menu(): Promise<Collection<MenuDoc>> {
 
 export async function bills(): Promise<Collection<BillDoc>> {
   return (await getDb()).collection<BillDoc>("bills");
+}
+
+export async function users(): Promise<Collection<UserDoc>> {
+  return (await getDb()).collection<UserDoc>("users");
+}
+
+export function toAdminUser(doc: UserDoc): AdminUser {
+  return {
+    username: doc.username,
+    role: doc.role,
+    active: doc.active,
+    createdAt: doc.createdAt,
+    updatedAt: doc.updatedAt,
+  };
 }
 
 export function toBill(doc: BillDoc): Bill {

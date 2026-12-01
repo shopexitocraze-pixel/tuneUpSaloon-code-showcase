@@ -8,7 +8,7 @@ Single-page marketing + digital queue site for TUNE UP SALOON (barbershop), buil
 - Landing page: hero, about, pricing/services, gallery, CTA
 - Style catalog and full-gallery lightbox modals
 - Digital queue booking — visitors book a slot, get a ticket ID, and see live queue position
-- `/admin` dashboard (password protected): manage bookings and gallery images
+- `/admin` dashboard (multi-user, password protected): manage bookings, billing, services, gallery, and users
 - Data stored in MongoDB Atlas, so bookings work for every visitor after deploy
 
 ## Requirements
@@ -30,12 +30,16 @@ npm run dev
 with the four keys below. On Vercel the same keys are set as project environment variables
 (they must **not** be prefixed with `VITE_` — that prefix exposes them to the browser).
 
-| Key              | Purpose                                               |
-| ---------------- | ----------------------------------------------------- |
-| `ADMIN_PASSWORD` | Password for the `/admin` dashboard login             |
-| `SESSION_SECRET` | 32+ random chars; signs the admin session cookie      |
-| `MONGODB_URI`    | MongoDB Atlas connection string (`mongodb+srv://...`) |
-| `MONGODB_DB`     | Database name (defaults to `tuneup_saloon`)           |
+| Key              | Purpose                                                                                     |
+| ---------------- | ------------------------------------------------------------------------------------------- |
+| `ADMIN_PASSWORD` | Password for the built-in super-admin (`admin`) — fallback when no DB user exists yet        |
+| `SESSION_SECRET` | 32+ random chars; signs the admin session cookie                                            |
+| `MONGODB_URI`    | MongoDB Atlas connection string (`mongodb+srv://...`)                                       |
+| `MONGODB_DB`     | Database name (defaults to `tuneup_saloon`)                                                 |
+
+Login order: the `users` collection is checked first; the env fallback only applies to
+username `admin`, and only when that user does not exist in the database. Create real
+users from `/admin/users` once the dashboard is up.
 
 Generate a strong secret with:
 
@@ -60,10 +64,22 @@ Collections created automatically on first use:
 
 - `bookings` — `{ code, name, phone, arrivalTime, bookedAt, status }`
 - `gallery` — `{ url, alt, addedAt }`
+- `users` — `{ username (unique, lowercase), passwordHash (scrypt), role, active, createdAt, updatedAt }`
 
-Indexes: unique `code` on `bookings`, index on `bookings.status`. If the gallery
-collection is empty the site falls back to the built-in default images, so no seed
-step is required.
+Indexes: unique `code` on `bookings`, index on `bookings.status`, unique `username` on
+`users`. If the gallery collection is empty the site falls back to the built-in default
+images, so no seed step is required.
+
+## Users and roles
+
+`/admin/users` (admin only) manages dashboard accounts:
+
+- **admin** — full access, including the Users page
+- **staff** — everything except user management (nav link hidden, API returns 403)
+
+Safeguards: you can't delete/deactivate/demote your own account, and the last active
+admin can never be removed or demoted. Passwords are scrypt-hashed (format
+`scrypt$N$r$p$salt$hash`) and never returned by the API.
 
 ## Deploy (Vercel)
 
@@ -76,7 +92,7 @@ step is required.
 
 ```
 src/
-  routes/           # file-based routes (index.tsx, admin.tsx, __root.tsx)
+  routes/           # file-based routes (index.tsx, admin.tsx + admin/ pages, __root.tsx)
   components/site/  # page sections and modals
   components/ui/    # shadcn/ui primitives
   lib/              # client utilities, query hooks

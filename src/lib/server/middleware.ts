@@ -1,5 +1,5 @@
 import { createMiddleware } from "@tanstack/react-start";
-import { isAuthenticated } from "./auth";
+import { getSession, isAuthenticated } from "./auth";
 
 /**
  * Guards every admin server function. Route guards (`beforeLoad`) only shape UX —
@@ -12,3 +12,20 @@ export const adminMiddleware = createMiddleware({ type: "function" }).server(asy
   }
   return next();
 });
+
+/**
+ * Same as `adminMiddleware` but also requires the `admin` role — used for
+ * user management so staff accounts can't create or modify logins.
+ */
+export const requireAdminMiddleware = createMiddleware({ type: "function" }).server(
+  async ({ next }) => {
+    const session = getSession();
+    if (!session) {
+      throw new Error("Not authenticated");
+    }
+    if (session.role !== "admin") {
+      throw new Error("Admin role required");
+    }
+    return next();
+  },
+);
